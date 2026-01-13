@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex AEC LABS | Professional MEP & BIM Training</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #002D62;
+            --accent: #FF8C00;
+            --whatsapp: #25D366;
+            --white: #ffffff;
+            --bg: #f4f7fa;
+            --text-dark: #1e293b;
+            --dark-blue: #001a3a;
+            --section-alt: #ebf2f9;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg); color: var(--text-dark); scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 2000;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 8%; border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .nav-logo { height: 50px; display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-logo img { height: 100%; width: auto; }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,45,98,0.85), rgba(0,45,98,0.85)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+        .hero h1 { font-size: 3.5rem; margin: 0; font-weight: 800; }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white; width: 80%; margin: -50px auto 0; padding: 30px; border-radius: 100px;
+            display: flex; justify-content: space-around; box-shadow: 0 20px 40px rgba(0,0,0,0.1); position: relative; z-index: 10;
+        }
+        .stat-item h3 { margin: 0; color: var(--whatsapp); font-size: 1.8rem; }
+        .stat-item p { margin: 0; font-size: 0.85rem; font-weight: 600; color: #64748b; }
+
+        section { padding: 90px 8%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary); font-weight: 800; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .content-img img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); }
+        .feature-card h4 { color: var(--primary); font-size: 1.3rem; margin-top: 0; margin-bottom: 15px; }
+
+        /* Portfolio Section */
+        .portfolio-section { background: var(--dark-blue); color: white; border-radius: 40px; margin: 0 4%; }
+        .portfolio-list { list-style: none; padding: 0; }
+        .portfolio-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; }
+        .portfolio-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+        /* Course Cards */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .course-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); cursor: pointer; }
+        .course-card:hover { transform: translateY(-10px); }
+        .card-img { height: 200px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-body { padding: 25px; }
+
+        /* Contact & Maps */
+        .contact-container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: inherit; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100% }
+
+        footer { background: var(--dark-blue); color: white; padding: 80px 8% 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
+        .mentor-badge { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 100px; margin-top: 15px; border-left: 3px solid var(--accent); }
+
+        /* Modal Styling */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 3000; overflow-y: auto; }
+        .modal-content { background: white; max-width: 1150px; margin: 40px auto; border-radius: 25px; overflow: hidden; position: relative; }
+        .close-modal { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: white; cursor: pointer; z-index: 3100; }
+        .modal-hero { background: linear-gradient(135deg, #001a3a 0%, #002D62 100%); padding: 60px 8%; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: center; color: white; }
+        .header-img-card { background: white; padding: 12px; border-radius: 20px; transform: rotate(2deg); }
+        .header-img-card img { width: 100%; border-radius: 15px; }
+        .modal-body { padding: 60px 8%; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+
+        @media (max-width: 992px) { .grid-2, .modal-hero, .modal-body, .footer-grid { grid-template-columns: 1fr; } .stats-bar { border-radius: 20px; flex-direction: column; width: 90%; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="nav-logo">
+        <img src="https://i.ibb.co/L9H8FvC/Vertex-Logo.png" alt="Vertex Logo">
+        <span>VERTEX AEC LABS</span>
+    </a>
+</nav>
+
+<section class="hero">
+    <h1 data-aos="zoom-in">Master Digital Construction</h1>
+    <p data-aos="fade-up">Industry-Leading MEP Design & BIM Training</p>
+</section>
+
+<div class="stats-bar" data-aos="fade-up">
+    <div class="stat-item"><h3>1500+</h3><p>Engineers Trained</p></div>
+    <div class="stat-item"><h3>MNC</h3><p>Working Mentors</p></div>
+    <div class="stat-item"><h3>100%</h3><p>Practical Lab</p></div>
+    <div class="stat-item"><h3>Global</h3><p>Codes</p></div>
+</div>
+
+<section id="about">
+    <div class="grid-2">
+        <div class="content-text" data-aos="fade-right">
+            <div class="section-header" style="text-align: left;"><h2>Who We Are</h2></div>
+            <p>Vertex AEC LABS is a specialized technical training powerhouse. We fill the gap between university theory and the high-pressure demands of global firms like AECOM and Jacobs.</p>
+            <p>We teach the <strong>"Why"</strong> behind calculations and the <strong>"How"</strong> of international building codes.</p>
+        </div>
+        <div class="content-img" data-aos="fade-left">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="MEP Engineering">
+        </div>
+    </div>
+</section>
+
+<section style="background-color: var(--section-alt);">
+    <div class="section-header"><h2>Our Methodology</h2></div>
+    <div class="feature-grid">
+        <div class="feature-card" data-aos="fade-up">
+            <h4>Live Project Labs</h4>
+            <p>Work on real blueprints of high-rise commercial and residential complexes.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <h4>ASHRAE & NFPA</h4>
+            <p>Design based on international safety and efficiency standards used by Tier-1 consultants.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <h4>MNC Submission</h4>
+            <p>Learn the professional lifecycle from Schematic Design to Construction Documentation.</p>
+        </div>
+    </div>
+</section>
+
+<section class="portfolio-section" id="portfolio">
+    <div class="grid-2" style="padding: 60px 40px;">
+        <div class="content-img" data-aos="zoom-in">
+            <img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?auto=format&fit=crop&q=80&w=800" alt="Technical Portfolio">
+        </div>
+        <div class="content-text" data-aos="fade-left">
+            <h2>Career Portfolio Builder</h2>
+            <ul class="portfolio-list">
+                <li>Heat Load & Hydraulic Calc Sheets</li>
+                <li>Coordinated 3D BIM Models</li>
+                <li>Detailed MEP Shop Drawings</li>
+                <li>Clash Detection Reports</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="courses">
+    <div class="section-header"><h2>Professional Programs</h2></div>
+    <div class="course-grid">
+        <div class="course-card" onclick="openModal('hvac')">
+            <div class="card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600"></div>
+            <div class="card-body"><h3>HVAC Design</h3><p>HAP 6.0, VRF & Chilled Water Systems.</p></div>
+        </div>
+        <div class="course-card" onclick="openModal('plumbing')">
+            <div class="card-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600"></div>
+            <div class="card-body"><h3>Plumbing Design</h3><p>Water Supply, Drainage & Pump Calculations.</p></div>
+        </div>
+        <div class="course-card" onclick="openModal('fire')">
+            <div class="card-img"><img src="https://images.unsplash.com/photo-1599700403969-f77b3aa74837?q=80&w=600"></div>
+            <div class="card-body"><h3>Fire Protection</h3><p>Sprinklers & Hydraulics per NFPA.</p></div>
+        </div>
+        <div class="course-card" onclick="openModal('revit')">
+            <div class="card-img"><img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=600"></div>
+            <div class="card-body"><h3>BIM Revit MEP</h3><p>3D Modeling & Clash Coordination.</p></div>
+        </div>
+        <div class="course-card" onclick="openModal('pgbim')">
+            <div class="card-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600"></div>
+            <div class="card-body"><h3>PG BIM Mastery</h3><p>ISO 19650 & Management Standards.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="grid-2">
+        <div class="contact-container" data-aos="fade-right">
+            <h3>Consult with a Mentor</h3>
+            <form>
+                <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+                <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                <div class="form-group"><textarea rows="4" placeholder="Message"></textarea></div>
+                <button type="submit" class="btn-submit">Request Call-Back</button>
+            </form>
+        </div>
+        <div class="map-container" data-aos="fade-left" style="height: 100%; min-height: 400px; border-radius: 20px; overflow: hidden;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.0000000000!2d88.3639!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JzIxLjQiTiA4OMKwMjEnNTAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div><img src="https://i.ibb.co/L9H8FvC/Vertex-Logo.png" height="50"><p>Premium Center for MEP & BIM Excellence.</p></div>
+        <div><h4>Quick Info</h4><p>📍 Kolkata, WB, India<br>📞 +91 99039 21804</p></div>
+        <div><h4>Mentors From</h4><div class="mentor-badge">AECOM / Jacobs</div></div>
+    </div>
+</footer>
+
+<div id="courseModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <div id="modalData"></div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const courses = {
+        hvac: { cat: "Mechanical", title: "HVAC Design & Drafting", duration: "60 Days", mode: "Live Online", projects: "5+ Projects", img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200", info: "Complete HVAC mastery including Heat Load, Ducting, and VRF Systems.", learn: ["HAP 6.0 Calculations", "Duct Sizer Mastery", "Chiller Selection", "ESP & Pump Head"], curr: ["Psychrometry Basics", "Air Distribution", "Hydronic Design", "AutoCAD MEP"], mat: ["Video Recordings", "Excel Design Tools", "Interview Guide"], aud: ["Mechanical Engineers"] },
+        plumbing: { cat: "Civil/MEP", title: "Plumbing Design Mastery", duration: "45 Days", mode: "Hybrid", projects: "3 Projects", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200", info: "International Plumbing Code based design for high-rise buildings.", learn: ["Water Demand Calc", "Drainage Sizing", "Stormwater Sizing", "Pump Head Calc"], curr: ["Fixtures & Codes", "Water Supply", "Waste Disposal", "Septic Design"], mat: ["PHE Templates", "PDF Codes", "Certificate"], aud: ["Civil & Mech Engineers"] },
+        fire: { cat: "Safety", title: "Fire Fighting Mastery", duration: "45 Days", mode: "Live", projects: "2 Projects", img: "https://images.unsplash.com/photo-1599700403969-f77b3aa74837?q=80&w=1200", info: "NFPA code-compliant fire safety and suppression system design.", learn: ["Sprinkler Design", "Hydrant Hydraulics", "Elite Software", "Pump Selection"], curr: ["Hazard Class", "Detection Layout", "Pump Room Sizing", "Fire Suppression"], mat: ["NFPA Handbooks", "Hydraulic Calc Sheets"], aud: ["MEP Professionals"] },
+        revit: { cat: "BIM", title: "BIM Revit MEP Complete", duration: "2 Months", mode: "Instructor Led", projects: "1 BIM Model", img: "https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=1200", info: "3D BIM Coordination, Clash Detection and Family Creation.", learn: ["Modeling MEP", "Parametric Families", "Navisworks Coordination", "Clash Detection"], curr: ["Architectural Link", "Duct & Pipe Modeling", "Worksharing", "Sheet Setup"], mat: ["BIM Objects", "Software Setup Support"], aud: ["Draftsmen & Engineers"] },
+        pgbim: { cat: "Advanced", title: "PG Diploma in BIM Mastery", duration: "6 Months", mode: "Blended", projects: "Global Lifecycle", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200", info: "ISO 19650 compliant training for BIM Management roles.", learn: ["BIM Strategy", "4D/5D Simulation", "BIM 360 / ACC", "Dynamo Automation"], curr: ["BEP Creation", "LOD 100-500", "Cloud Collab", "Asset Management"], mat: ["MNC Mentorship", "Placement Assistance"], aud: ["Senior Engineers"] }
+    };
+
+    function openModal(id) {
+        const c = courses[id];
+        document.getElementById('modalData').innerHTML = `
+            <div class="modal-hero">
+                <div class="header-content"><h5>${c.cat}</h5><h1>${c.title}</h1>
+                <div class="header-badges"><div class="badge">🕒 ${c.duration}</div><div class="badge">🏗️ ${c.projects}</div></div></div>
+                <div class="header-img-card"><img src="${c.img}"></div>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <h3>Course Overview</h3><p>${c.info}</p>
+                    <h3>What You Master</h3><ul>${c.learn.map(i => `<li>✔ ${i}</li>`).join('')}</ul>
+                    <h3>Curriculum</h3><ul>${c.curr.map(i => `<li>• ${i}</li>`).join('')}</ul>
+                </div>
+                <div class="sidebar">
+                    <div class="sidebar-box"><h4>Included</h4><ul>${c.mat.map(i => `<li>${i}</li>`).join('')}</ul></div>
+                    <div class="wa-card"><p><strong>Get Syllabus PDF</strong></p>
+                    <input type="text" id="waName" placeholder="Full Name" style="width:100%; padding:10px; margin-bottom:10px;">
+                    <button class="btn-wa" style="background:var(--whatsapp); color:white; border:none; padding:15px; width:100%; border-radius:10px; font-weight:700; cursor:pointer;" onclick="handleWA('${c.title}')">WhatsApp Brochure 💬</button></div>
+                </div>
+            </div>`;
+        document.getElementById('courseModal').style.display = "block";
+    }
+
+    function closeModal() { document.getElementById('courseModal').style.display = "none"; }
+    function handleWA(course) {
+        const name = document.getElementById('waName').value;
+        if(!name) return alert("Enter your name");
+        window.open(`https://wa.me/919903921804?text=Hi, I am ${name}. Interested in ${course}.`, '_blank');
+    }
+</script>
+</body>
+</html>
